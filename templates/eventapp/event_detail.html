@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<style>
+  .event-card-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .event-card {
+    max-width: 360px; /* smaller width */
+    width: 100%;
+    background-color: #f9fafc; /* very light soft background */
+    border-radius: 6px;
+    font-size: 0.85rem; /* smaller text */
+  }
+
+  .event-card .card-header {
+    font-size: 1rem;
+    padding: 6px 10px;
+  }
+
+  .event-card .card-body {
+    padding: 10px 14px; /* reduced padding */
+  }
+
+  .event-card p {
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+
+  .ticket-input {
+    max-width: 90px;
+    font-size: 0.8rem;
+    padding: 3px 6px;
+    height: 28px;
+  }
+
+  .btn-sm {
+    padding: 3px 10px;
+    font-size: 0.75rem;
+  }
+</style>
+
+<div class="container event-card-wrapper">
+  <div class="card shadow border-0 event-card">
+    <div class="card-header bg-primary text-white text-center">
+      <h6 class="mb-0"><i class="fas fa-calendar-day me-1"></i> {{ event.title }}</h6>
+    </div>
+    <div class="card-body">
+      <p><strong>Description:</strong> {{ event.description }}</p>
+      <p><strong>Date:</strong> {{ event.date }} | <strong>Time:</strong> {{ event.time }}</p>
+      <p><strong>Venue:</strong> {{ event.venue }} | <strong>Seats:</strong> {{ event.available_seats }}</p>
+      <p><strong>Price:</strong> ${{ event.price }}</p>
+
+      {% if request.user.username|lower not in "admin1 admin2" %}
+      <h6 class="mt-3">Book Tickets</h6>
+      <form method="POST">
+        {% csrf_token %}
+        <div class="mb-2">
+          <label class="form-label small">Tickets:</label>
+          <input type="number" name="num_tickets" 
+                 min="1" max="{{ event.available_seats }}"
+                 class="form-control form-control-sm ticket-input" required>
+        </div>
+        <button type="submit" class="btn btn-success btn-sm">Book</button>
+      </form>
+      {% endif %}
+
+      <a href="{% url 'event_list' %}" class="btn btn-secondary btn-sm mt-2">Back</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

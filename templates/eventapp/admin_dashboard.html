@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  .dashboard-container {
+    max-width: 700px;
+    margin: 0 auto;    /* removed top spacing */
+    padding-top: 5px;  /* slight buffer so text doesn’t stick */
+    font-family: "Segoe UI", sans-serif;
+    text-align: center;
+  }
+
+  .dashboard-title {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin: 8px 0 15px 0;  /* smaller top margin */
+    color: #e0dada;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    border-radius: 8px;
+    padding: 8px 6px;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    font-size: 0.65rem;
+    transition: transform 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px) scale(1.01); }
+  .stat-card i { font-size: 0.9rem; margin-bottom: 3px; display:block; }
+  .stat-number { font-size: 0.95rem; font-weight: 700; margin: 2px 0; }
+  .stat-label { font-size: 0.65rem; font-weight: 500; }
+
+  .stat-events   { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+  .stat-users    { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+  .stat-bookings { background: linear-gradient(135deg, #11998e, #38ef7d); }
+  .stat-revenue  { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .action-card {
+    border-radius: 8px;
+    padding: 8px 6px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.65rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+  }
+  .action-card:hover { transform: translateY(-2px) scale(1.01); }
+
+  .action-create    { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+  .action-view      { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+  .action-bookings  { background: linear-gradient(135deg, #11998e, #38ef7d); }
+  .action-analytics { background: linear-gradient(135deg, #ff7e5f, #feb47b); }
+
+  .action-card .btn {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 6px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.25);
+    border: none;
+    color: #fff;
+    transition: all 0.2s;
+  }
+  .action-card .btn:hover {
+    background: rgba(255,255,255,0.35);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 992px) {
+    .stats-grid, .actions-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 576px) {
+    .stats-grid, .actions-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="dashboard-container">
+  <h2 class="dashboard-title">Admin Dashboard 📊</h2>
+
+  <!-- Stats Row -->
+  <div class="stats-grid">
+    <div class="stat-card stat-events">
+      <i class="fa-solid fa-calendar-days"></i>
+      <div class="stat-number">{{ total_events }}</div>
+      <div class="stat-label">Events</div>
+    </div>
+    <div class="stat-card stat-users">
+      <i class="fa-solid fa-users"></i>
+      <div class="stat-number">{{ total_users }}</div>
+      <div class="stat-label">Users</div>
+    </div>
+    <div class="stat-card stat-bookings">
+      <i class="fa-solid fa-ticket"></i>
+      <div class="stat-number">{{ total_bookings }}</div>
+      <div class="stat-label">Bookings</div>
+    </div>
+    <div class="stat-card stat-revenue">
+      <i class="fa-solid fa-dollar-sign"></i>
+      <div class="stat-number">${{ total_revenue }}</div>
+      <div class="stat-label">Revenue</div>
+    </div>
+  </div>
+
+  <!-- Actions Row -->
+  <div class="actions-grid">
+    <div class="action-card action-create">
+      <a href="{% url 'event_create' %}" class="btn w-100">
+        <i class="fa-solid fa-plus me-1"></i> Create
+      </a>
+    </div>
+    <div class="action-card action-view">
+      <a href="{% url 'event_list' %}" class="btn w-100">
+        <i class="fa-solid fa-calendar-days me-1"></i> Events
+      </a>
+    </div>
+    <div class="action-card action-bookings">
+      <a href="{% url 'all_bookings' %}" class="btn w-100">
+        <i class="fa-solid fa-users-viewfinder me-1"></i> Bookings
+      </a>
+    </div>
+    <div class="action-card action-analytics">
+      <a href="#" class="btn w-100">
+        <i class="fa-solid fa-chart-line me-1"></i> Reports
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

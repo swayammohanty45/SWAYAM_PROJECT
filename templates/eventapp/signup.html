@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+
+<style>
+  /* General container */
+  .signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+    padding: 20px;
+  }
+
+  .signup-wrapper {
+    width: 900px;
+    max-width: 95%;
+    display: flex;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
+    animation: fadeInUp 0.7s ease-out;
+  }
+
+  /* Left side - Welcome */
+  .welcome-section {
+    flex: 1;
+    background: linear-gradient(135deg, #00C9FF 0%, #92FE9D 100%);
+    color: white;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    animation: slideInLeft 0.8s ease;
+  }
+  .welcome-section h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+  .welcome-section p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  /* Right side - signup form */
+  .form-section {
+    flex: 1;
+    padding: 50px 40px;
+    color: #333;
+    animation: slideInRight 0.8s ease;
+    text-align: center;
+  }
+  .form-section h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #6A3FFF;
+  }
+  .form-section label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 0.9em;
+    text-align: left;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .form-section input,
+  .form-section select,
+  .form-section textarea {
+    width: 280px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    margin-bottom: 16px;
+    transition: 0.3s;
+    font-size: 0.9em;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .form-section input:focus,
+  .form-section select:focus,
+  .form-section textarea:focus {
+    border-color: #6A3FFF;
+    box-shadow: 0 0 8px rgba(106, 63, 255, 0.25);
+    transform: scale(1.02);
+    outline: none;
+  }
+
+  /* Small centered button styling */
+  .btn-container {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .btn-submit {
+    display: inline-block;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #6A3FFF, #813BFF);
+    color: white;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  .btn-submit:active {
+    transform: scale(0.96);
+  }
+
+  .card-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.85em;
+  }
+  .card-footer a {
+    color: #6A3FFF;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  @keyframes slideInLeft {
+    from {opacity: 0; transform: translateX(-50px);}
+    to {opacity: 1; transform: translateX(0);}
+  }
+  @keyframes slideInRight {
+    from {opacity: 0; transform: translateX(50px);}
+    to {opacity: 1; transform: translateX(0);}
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .signup-wrapper {
+      flex-direction: column;
+    }
+    .welcome-section {
+      padding: 40px 20px;
+    }
+    .form-section {
+      padding: 30px 20px;
+    }
+    .form-section input,
+    .form-section select,
+    .form-section textarea {
+      width: 90%;
+    }
+  }
+</style>
+
+<div class="signup-container">
+  <div class="signup-wrapper">
+
+    <!-- Left Side (Welcome Message) -->
+    <div class="welcome-section">
+      <h2>Step In ✨</h2>
+      <p>
+        Free to join.<br>
+        Simple to book.<br>
+        Made just for you.
+      </p>
+    </div>
+
+    <!-- Right Side (Sign Up Form) -->
+    <div class="form-section">
+      <h3><i class="fa-solid fa-user-plus"></i> Sign Up</h3>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}
+            <div style="color: red; font-size: 0.8em; margin-bottom: 8px;">{{ error }}</div>
+          {% endfor %}
+        {% endfor %}
+
+        <!-- Centered small button -->
+        <div class="btn-container">
+          <button type="submit" class="btn-submit">
+            <i class="fa-solid "></i> Sign Up
+          </button>
+        </div>
+      </form>
+      <div class="card-footer">
+        Already have an account? 
+        <a href="{% url 'login' %}">Login here</a>.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Event</h2>
+    <div class="card shadow p-4">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" value="{{ event.title }}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control">{{ event.description }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Date</label>
+                <input type="date" name="date" value="{{ event.date }}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Time</label>
+                <input type="time" name="time" value="{{ event.time }}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Venue</label>
+                <input type="text" name="venue" value="{{ event.venue }}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" name="price" value="{{ event.price }}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Available Seats</label>
+                <input type="number" name="available_seats" value="{{ event.available_seats }}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <input type="text" name="category" value="{{ event.category }}" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success">Update Event</button>
+            <a href="{% url 'event_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+ 
+
+  

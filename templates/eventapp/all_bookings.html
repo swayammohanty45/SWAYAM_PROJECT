@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}All User Bookings{% endblock %}
+
+{% block content %}
+<style>
+  .booking-card {
+    border: none;
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    color: #333;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .booking-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .booking-card .card-body {
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #d8c2c2 0%, #6c72f0 100%);
+  }
+
+  .badge {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 30px;
+  }
+
+  .booking-card .card-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #222;
+  }
+
+  /* remove top gap below navbar */
+  .bookings-container {
+    margin-top: 10px !important; /* shrink navbar spacing */
+  }
+</style>
+
+<div class="container bookings-container">
+  <h2 class="mb-4 text-center">All User Bookings</h2>
+  {% if bookings %}
+    <div class="row">
+      {% for booking in bookings %}
+        <div class="col-md-4 mb-4">
+          <div class="card booking-card">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ booking.event.title|truncatechars:25 }}</h5>
+              <p><strong>User:</strong> {{ booking.user.username }}</p>
+              <p><strong>Tickets:</strong> {{ booking.num_tickets }}</p>
+              <p><strong>Status:</strong>
+                {% if booking.status == "confirmed" %}
+                  <span class="badge bg-success">Confirmed</span>
+                {% elif booking.status == "pending" %}
+                  <span class="badge bg-warning text-dark">⏳ Pending</span>
+                {% else %}
+                  <span class="badge bg-danger">Cancelled</span>
+                {% endif %}
+              </p>
+              <p><strong>Booking Date:</strong> {{ booking.created_at|date:"M d, Y H:i" }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center text-muted">No bookings found.</p>
+  {% endif %}
+</div>
+{% endblock %}

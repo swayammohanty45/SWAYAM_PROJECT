@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h2>My Bookings</h2>
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Tickets</th>
+                <th>Status</th>
+                <th>Ticket PDF</th> 
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.event.title }}</td>
+                <td>{{ booking.event.date }}</td>
+                <td>{{ booking.event.venue }}</td>
+                <td>{{ booking.num_tickets }}</td>
+                <td>{{ booking.status }}</td>
+                <td>
+                    {% if booking.qr %}
+                        <img src="{{ booking.qr.url }}" alt="QR" width="50" class="me-2">
+                    {% endif %}
+                    <a href="#" class="btn btn-sm btn-primary">PDF</a>
+                </td>
+                <td>
+                    {% if booking.status == "confirmed" %}
+                    <form method="post" action="{% url 'cancel_booking' booking.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                    </form>
+                    {% else %}
+                        <span class="text-muted">Cancelled</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">You have no bookings.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'event_list' %}" class="btn btn-secondary btn-sm">Back to Events</a>
+</div>
+{% endblock %}
